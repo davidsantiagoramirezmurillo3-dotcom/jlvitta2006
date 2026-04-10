@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLVITTA - Tienda Online</title>
+     <link rel="website icon" type="PNG" href="logoveli.jpeg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #000000;
+        }
+
+        header {
+            background-color: #1B1281;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* AJUSTES PARA EL VIDEO LOOP */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem; /* Aumenté un poco el padding para que luzca el video */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Oscurece un poco el video para leer el texto */
+            z-index: 0;
+        }
+
+        .hero h1, .hero p, .hero a {
+            position: relative;
+            z-index: 1; /* Pone el texto por encima del video y la capa oscura */
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #EEC7EA;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #1174d1;
+        }
+
+        .btn-primary {
+            background-color: #8C86DE;
+        }
+
+        .btn-primary:hover {
+            background-color: #CA8DCA;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #8C86DE;
+            border-bottom: 3px solid #1B1281;
+            padding-bottom: 0.5rem;
+        }
+
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .producto {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .producto-info {
+            padding: 1rem;
+        }
+
+        .producto-nombre {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .producto-precio {
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .empresa-info {
+            background-color: #ecf0f1;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .empresa-datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dato {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .compras {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .carrito-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: right;
+            padding: 1rem;
+            background-color: #CA8DCA;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #1B1281;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { flex-direction: column; gap: 1rem; }
+            .hero h1 { font-size: 1.8rem; }
+            nav { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+             <img src="llamalogo1.1.png" width="130" height="45" alt="Logo de la empresa" style="float: left">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#compras">Compras</a></li>
+                <li><a href="#empresa">Empresa</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <video autoplay muted loop playsinline class="video-bg">
+            <source src="video1.1.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+        </video>
+        
+        <div class="hero-overlay"></div>
+
+        <h1>Bienvenidos a Nuestra Tienda Virtual</h1>
+        <h1>"Arte que ilumina el alma"</h1>
+        <p>Descubre nuestros productos de excelente calidad y precios</p>
+        <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+    </section>
+
+    <main>
+        <section id="catalogo">
+            <h2>📦 Catálogo de Productos</h2>
+            <div class="catalogo">
+                <div class="producto">
+                    <div class="producto-imagen">
+                        <img src="osoflores.jpeg" alt="Flores" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-nombre">Oso de Flores</div>
+                        <p>Oso con ramo de flores en tono rosa de cera, elaborado con molde de yeso, y esencia aromática.</p>
+                        <div class="producto-precio">$25.000</div>
+                        <button class="btn" onclick="agregarCarrito('Oso de Flores', 25.000)">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <div class="producto">
+                    <div class="producto-imagen"> <img src="virgenfinal.jpg.jpg" alt="Virgen" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div class="producto-info">
+                        <div class="producto-nombre">Virgen</div>
+                        <p>Diseño de ramo de flores con una virgen en cera y detalles artificiales aromatizados.</p>
+                        <div class="producto-precio">$20.500</div>
+                        <button class="btn" onclick="agregarCarrito('Virgen', 20.500)">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <div class="producto">
+                     <div class="producto-imagen"> <img src="gatovela.jpeg" alt="Gato" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                    <div class="producto-info">
+                        <div class="producto-nombre">Gato</div>
+                        <p>Porta vela en cerámica con oso blanco en cera, ideal para eventos al por mayor y detal.</p>
+                        <div class="producto-precio">$30.000</div>
+                        <button class="btn" onclick="agregarCarrito('Gato', 30.000)">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="compras">
+            <h2>🛒 Tu Carrito de Compras</h2>
+            <div class="compras">
+                <div class="carrito-items" id="carritoItems">
+                    <p style="text-align: center; color: #000000;">Tu carrito está vacío</p>
+                </div>
+                <div class="carrito-total">
+                    Total: $<span id="total">0.00</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="realizarCompra()">Realizar Compra</button>
+            </div>
+        </section>
+
+        <section id="empresa">
+            <h2>ℹ️ Información de la Empresa</h2>
+            <div class="empresa-info">
+                <h3>¿Quiénes somos?</h3>
+                <p>Somos un negocio familiar que nace para iluminar sus eventos especiales.</p>
+                <div class="empresa-datos">
+                    <div class="dato">
+                        <h4>📍 Ubicación</h4>
+                        <p>Bogota-Cundinamarca</p>
+                    </div>
+                    <div class="dato">
+                        <h4>📞 Teléfonos</h4>
+                        <p>+57 312 3145514</p>
+                    </div>
+                    <div class="dato">
+                        <h4>📧 Email</h4>
+                        <p>Jlvitta@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>📬 Contáctanos</h2>
+            <form style="max-width: 600px; margin: 0 auto;">
+                <div style="margin-bottom: 1rem;">
+                    <label for="nombre" style="display: block; margin-bottom: 0.5rem;">Nombre:</label>
+                    <input type="text" id="nombre" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label for="email" style="display: block; margin-bottom: 0.5rem;">Email:</label>
+                    <input type="email" id="email" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label for="mensaje" style="display: block; margin-bottom: 0.5rem;">Mensaje:</label>
+                    <textarea id="mensaje" rows="5" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="enviarContacto()">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <p>&copy; 2026 JLVITTA. Todos los derechos reservados.</p>
+        <p>WhatsApp | Instagram @jl_vitta | Tik Tok @jl_vitta</p>
+    </footer>
+
+    <script>
+        let carrito = [];
+
+        function agregarCarrito(nombre, precio) {
+            carrito.push({ nombre, precio });
+            actualizarCarrito();
+            alert(`${nombre} agregado al carrito`);
+        }
+
+        function actualizarCarrito() {
+            const itemsDiv = document.getElementById('carritoItems');
+            const totalSpan = document.getElementById('total');
+
+            if (carrito.length === 0) {
+                itemsDiv.innerHTML = '<p style="text-align: center; color: #999;">Tu carrito está vacío</p>';
+                totalSpan.textContent = '0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            carrito.forEach((item, index) => {
+                html += `
+                    <div class="carrito-item">
+                        <span>${item.nombre} - $${item.precio}</span>
+                        <button class="btn" onclick="eliminarDelCarrito(${index})">Eliminar</button>
+                    </div>
+                `;
+                total += item.precio;
+            });
+
+            itemsDiv.innerHTML = html;
+            totalSpan.textContent = total.toFixed(3);
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        function realizarCompra() {
+            if (carrito.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            alert(`Compra realizada. Total: $${carrito.reduce((sum, item) => sum + item.precio, 0).toFixed(3)}`);
+            carrito = [];
+            actualizarCarrito();
+        }
+
+        function enviarContacto() {
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            if (!nombre || !email || !mensaje) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            alert(`Mensaje enviado. Nos pondremos en contacto pronto en ${email}`);
+            document.getElementById('nombre').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('mensaje').value = '';
+        }
+       
+    </script>
+    
+</body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Shorts</title>
+  <style>
+    .video-fixed {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: #000;
+      padding: 5px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .video-fixed iframe {
+      width: 360px;
+      height: 640px;
+      border: none;
+      border-radius: 12px;
+    }
+    .close-btn {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .reopen-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 14px;
+      display: none; /* oculto por defecto */
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+    .reopen-btn:hover {
+      background: rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="video-fixed" id="videoBox">
+    <button class="close-btn" onclick="closeVideo()"></button>
+    <iframe src="https://youtube.com/shorts/9iaJm5KFnqg?si=DJSfXYnfXe11lMPY"
+            title="YouTube Shorts"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Botón discreto para reabrir -->
+  <button class="reopen-btn" id="reopenBtn" onclick="openVideo()">Ver vídeo</button>
+
+  <script>
+    function closeVideo() {
+      document.getElementById('videoBox').style.display = 'none';
+      document.getElementById('reopenBtn').style.display = 'block';
+    }
+    function openVideo() {
+      document.getElementById('videoBox').style.display = 'block';
+      document.getElementById('reopenBtn').style.display = 'none';
+    }
+  </script>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Banner Corporativo</title>
+  <style>
+    .banner-bottom {
+      width: 100%;              /* ocupa todo el ancho */
+      background: #f5f5f5;       /* fondo suave */
+      text-align: center;        /* centra la imagen */
+      padding: 20px 0;           /* espacio arriba y abajo */
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.1); /* sombra elegante */
+    }
+    .banner-bottom img {
+      max-width: 600px;          /* tamaño máximo más pequeño */
+      width: 30%;               /* se adapta al espacio */
+      height: auto;
+    }
+  </style>
+</head>
+  <!-- Banner corporativo al final -->
+  <div class="banner-bottom">
+    <img src="grupo.jpeg" alt="Banner Corporativo">
+  </div>
+</body>
+</html>
